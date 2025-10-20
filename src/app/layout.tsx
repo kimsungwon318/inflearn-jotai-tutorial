@@ -1,4 +1,5 @@
 import Providers from "./config/providers";
+import ReactQueryProvider from "./config/ReactQueryProvider";
 
 export default function RootLayout({
   children,
@@ -6,10 +7,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body>
-        <Providers>{children}</Providers>
-      </body>
-    </html>
+    <ReactQueryProvider>
+      <html lang="en">
+        <body>
+          <Providers>{children}</Providers>
+        </body>
+      </html>
+    </ReactQueryProvider>
   );
 }
